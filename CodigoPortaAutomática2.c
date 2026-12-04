@@ -9,7 +9,7 @@
 #include <Servo.h>
 
 // Pinos do SoftwareSerial: RX (pino 0) e TX (pino 1)
-SoftwareSerial mySerial(50, 52);
+SoftwareSerial mySerial(0, 1);
 
 // Instanciando o sensor que está ligado à porta serial
 Adafruit_Fingerprint finger = Adafruit_Fingerprint(&mySerial);
@@ -26,15 +26,12 @@ Servo servo1;
 bool portaAutorizada = false;
 
 //Variável dos pinos dos leds
-int ledRed = 4;
-int ledYellow = 6;
+int ledRed = 3;
+int ledYellow = 4;
 int ledGreen = 5;
 
 //Variável do pino do buzzer
-int buzzer = 7;
-
-//Variável do servomotor
-int servo = 10;
+int buzzer = 2;
 
 //Variável dos pinos do sensor ultrassônico
 // const int trig = 11;
@@ -53,10 +50,10 @@ char teclas[LINHAS][COLUNAS] = {
 };
 
 //pinos de cada linha do teclado
-byte pinosLinhas[LINHAS] = {34, 36, 38, 40};
+byte pinosLinhas[LINHAS] = {13, 12, 11, 10};
 
 //pinos de cada coluna do teclado
-byte pinosColunas[COLUNAS] = {42, 44, 46, 48};
+byte pinosColunas[COLUNAS] = {9, 8, 7, 6};
 
 //Mapeando cada tecla do teclado
 Keypad keypad = Keypad(
@@ -326,7 +323,7 @@ uint8_t enroll(uint8_t id) {
 
 //Validação e localização da biometria digital para liberação de acesso
 
-void validarDigital() {
+void validarDigital {
 
  int16_t id = getFingerprintIDez();
 
@@ -393,7 +390,7 @@ void destrancarPorta() {
 void acionarResponsavel() {
 
 Serial.println("Acionando responsável...");
-Serial.println("Aguarde");
+Serial.printl("Aguarde");
 
 digitalWrite(ledYellow, HIGH);
 tone(buzzer, 440);
